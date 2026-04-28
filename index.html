@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luis Gómez · Ingeniero Industrial & Diseñador Visual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:        #0d1117;
+  --surface:   #111820;
+  --card:      #161e28;
+  --card2:     #1c2838;
+  --accent:    #B8FF00;
+  --accent2:   #2ECC71;
+  --accentbg:  rgba(184,255,0,0.07);
+  --accentbg2: rgba(46,204,113,0.07);
+  --text:      #EDF0F4;
+  --muted:     #6B7A8D;
+  --border:    rgba(237,240,244,0.07);
+  --radius:    4px;
+  --tr:        0.35s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;overflow-x:hidden;cursor:none;line-height:1.7;}
+a{color:inherit;text-decoration:none;}
+
+/* CURSOR */
+#cx{position:fixed;width:9px;height:9px;background:var(--accent);border-radius:50%;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:width .18s,height .18s;}
+#cr{position:fixed;width:36px;height:36px;border:1.5px solid rgba(184,255,0,.38);border-radius:50%;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);transition:width .38s var(--tr),height .38s var(--tr),border-color .28s;}
+body.hov #cx{width:14px;height:14px;}
+body.hov #cr{width:58px;height:58px;border-color:var(--accent);}
+
+/* GRAIN */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.022;z-index:9990;pointer-events:none;}
+
+/* TICKER */
+.ticker{overflow:hidden;background:var(--accent);padding:7px 0;position:fixed;top:0;left:0;right:0;z-index:5001;}
+.ticker-inner{display:flex;white-space:nowrap;animation:tick 34s linear infinite;}
+.ticker-inner span{font-family:'Bebas Neue';font-size:.88rem;letter-spacing:3px;color:#0d1117;padding:0 26px;}
+.ticker-inner span.dot{padding:0 2px;opacity:.4;}
+@keyframes tick{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* NAV */
+nav{position:fixed;top:28px;left:0;right:0;z-index:5000;padding:13px 5%;display:flex;justify-content:space-between;align-items:center;background:rgba(13,17,23,.97);backdrop-filter:blur(28px);border-bottom:1px solid var(--border);}
+.brand{font-family:'Bebas Neue';font-size:1.85rem;letter-spacing:4px;}
+.brand em{color:var(--accent);font-style:normal;}
+.nav-right{display:flex;align-items:center;gap:6px;}
+.nav-btn{font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:2px;text-transform:uppercase;padding:8px 17px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:none;transition:all var(--tr);border-radius:var(--radius);}
+.nav-btn:hover,.nav-btn.active{background:var(--accent);color:#0d1117;border-color:var(--accent);font-weight:600;}
+.nav-status{font-family:'DM Mono',monospace;font-size:.58rem;color:var(--accent2);letter-spacing:2px;display:flex;align-items:center;gap:7px;margin-left:12px;}
+.sdot{width:6px;height:6px;background:var(--accent2);border-radius:50%;animation:pulse 2.2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.6)}}
+.burger{display:none;flex-direction:column;gap:5px;cursor:none;background:none;border:none;padding:5px;}
+.burger span{display:block;width:21px;height:2px;background:var(--text);transition:all .3s;}
+.mmenu{display:none;position:fixed;inset:0;z-index:4999;background:rgba(13,17,23,.99);flex-direction:column;align-items:center;justify-content:center;gap:16px;}
+.mmenu.open{display:flex;}
+.mmenu .nav-btn{font-size:.86rem;padding:13px 50px;}
+
+/* PAGES */
+.page{display:none;padding-top:84px;}
+.page.active{display:block;}
+
+/* HERO */
+.hero{min-height:calc(100vh - 84px);display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:56px;padding:76px 5% 56px;}
+.hero::after{content:'';position:absolute;right:0;top:84px;bottom:0;width:40%;background:linear-gradient(135deg,rgba(184,255,0,.04),transparent);pointer-events:none;}
+.eyebrow{font-family:'DM Mono',monospace;font-size:.64rem;letter-spacing:4px;color:var(--accent);text-transform:uppercase;margin-bottom:20px;display:flex;align-items:center;gap:11px;}
+.eyebrow::before{content:'';display:block;width:24px;height:1px;background:var(--accent);}
+.htitle{font-family:'Bebas Neue';font-size:clamp(3.6rem,7.5vw,7.2rem);line-height:.87;letter-spacing:-1px;margin-bottom:28px;}
+.htitle .ia{color:var(--accent);}
+.htitle .ii{font-family:'Outfit';font-style:italic;font-weight:300;font-size:.82em;color:var(--muted);}
+.hbody{font-size:1.02rem;color:var(--muted);line-height:1.9;max-width:480px;margin-bottom:42px;}
+.hcta{display:flex;gap:13px;flex-wrap:wrap;}
+.btn-p{display:inline-flex;align-items:center;gap:9px;padding:12px 28px;background:var(--accent);color:#0d1117;font-family:'DM Mono',monospace;font-size:.68rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;border:none;cursor:none;transition:all var(--tr);border-radius:var(--radius);}
+.btn-p:hover{background:#ccff22;transform:translateY(-2px);box-shadow:0 8px 26px rgba(184,255,0,.2);}
+.btn-o{display:inline-flex;align-items:center;gap:9px;padding:11px 28px;background:transparent;color:var(--text);font-family:'DM Mono',monospace;font-size:.68rem;font-weight:500;letter-spacing:2px;text-transform:uppercase;border:1px solid var(--border);cursor:none;transition:all var(--tr);border-radius:var(--radius);}
+.btn-o:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px);}
+
+/* HERO CARD */
+.hcard{background:var(--card);border:1px solid var(--border);padding:38px 32px;position:relative;overflow:hidden;border-radius:var(--radius);}
+.hcard::before{content:'LG';position:absolute;right:-8px;top:-18px;font-family:'Bebas Neue';font-size:12rem;line-height:1;color:rgba(184,255,0,.04);pointer-events:none;}
+.cl{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:3px;color:var(--muted);text-transform:uppercase;margin-bottom:4px;}
+.cv{font-size:.98rem;font-weight:600;margin-bottom:20px;}
+.cv.ac{color:var(--accent);}
+.cv.ac2{color:var(--accent2);}
+.cdiv{height:1px;background:var(--border);margin:16px 0;}
+.ctags{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px;}
+.ctag{font-family:'DM Mono',monospace;font-size:.58rem;padding:4px 10px;border:1px solid var(--border);color:var(--muted);border-radius:2px;letter-spacing:1px;transition:all var(--tr);}
+.ctag:hover{border-color:var(--accent2);color:var(--accent2);}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin:0 5%;}
+.si{padding:34px 18px;text-align:center;border-right:1px solid var(--border);position:relative;overflow:hidden;}
+.si:last-child{border-right:none;}
+.si::after{content:'';position:absolute;bottom:0;left:20%;right:20%;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:center;transition:transform var(--tr);}
+.si:hover::after{transform:scaleX(1);}
+.snum{font-family:'Bebas Neue';font-size:3.2rem;color:var(--accent);line-height:1;margin-bottom:7px;}
+.sdesc{font-family:'DM Mono',monospace;font-size:.56rem;color:var(--muted);letter-spacing:2px;text-transform:uppercase;line-height:1.75;}
+
+/* SECTIONS */
+.sec{padding:86px 5%;}
+.sec-hd{margin-bottom:54px;}
+.kicker{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:4px;color:var(--accent2);text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:10px;}
+.kicker::before{content:'';width:16px;height:1px;background:var(--accent2);}
+.stl{font-family:'Bebas Neue';font-size:clamp(2.3rem,4.5vw,4rem);letter-spacing:-1px;line-height:1.0;}
+.stl em{font-family:'Outfit';font-style:italic;font-weight:300;color:var(--muted);}
+.bgs{background:var(--surface);}
+
+/* ABOUT GRID */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;}
+.about-text{font-size:1rem;color:var(--muted);line-height:1.9;}
+.about-text p{margin-bottom:16px;}
+.about-text strong{color:var(--text);}
+.accent-box{padding:20px 24px;border-left:3px solid var(--accent);background:var(--accentbg);border-radius:0 var(--radius) var(--radius) 0;margin-top:4px;}
+.ab-label{font-family:'DM Mono',monospace;font-size:.58rem;color:var(--accent);letter-spacing:3px;text-transform:uppercase;margin-bottom:7px;}
+.accent-box p{font-size:.88rem;color:var(--muted);line-height:1.82;margin:0;}
+.accent-box strong{color:var(--text);}
+
+/* SKILLS */
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;}
+.sb{background:var(--card);padding:30px 24px;border:1px solid var(--border);transition:all var(--tr);position:relative;overflow:hidden;}
+.sb::after{content:'';position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--accent);transition:width var(--tr);}
+.sb:hover::after{width:100%;}
+.sb:hover{border-color:rgba(184,255,0,.14);background:var(--card2);}
+.si-icon{font-size:1.5rem;margin-bottom:13px;display:block;}
+.sn2{font-size:.96rem;font-weight:700;margin-bottom:9px;}
+.sl{font-family:'DM Mono',monospace;font-size:.66rem;color:var(--muted);line-height:2.1;}
+
+/* SKILL BARS */
+.bars-wrap{padding:76px 5%;background:var(--card);}
+.bars-grid{display:grid;grid-template-columns:1fr 1fr;gap:46px 76px;}
+.bg-title{font-family:'Bebas Neue';font-size:2.1rem;color:var(--accent);margin-bottom:24px;letter-spacing:1px;}
+.bar-item{margin-bottom:19px;}
+.bar-label{font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--text);margin-bottom:7px;display:flex;justify-content:space-between;}
+.bar-pct{color:var(--accent2);}
+.bar-track{height:3px;background:rgba(255,255,255,.05);border-radius:2px;overflow:hidden;}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:2px;width:0;transition:width 1.3s cubic-bezier(.4,0,.2,1);}
+
+/* TOOLS */
+.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:9px;}
+.tp{background:var(--card);border:1px solid var(--border);padding:13px 13px;text-align:center;font-family:'DM Mono',monospace;font-size:.64rem;letter-spacing:1px;color:var(--muted);transition:all var(--tr);border-radius:var(--radius);}
+.tp:hover{border-color:var(--accent2);color:var(--accent2);background:var(--accentbg2);}
+.tp .ti{font-size:1.15rem;display:block;margin-bottom:5px;}
+
+/* SOFT SKILLS */
+.soft-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:11px;}
+.soft-pill{background:var(--card);border:1px solid var(--border);padding:19px 20px;border-radius:var(--radius);transition:all var(--tr);position:relative;overflow:hidden;}
+.soft-pill::before{content:'';position:absolute;inset:0;background:var(--accentbg);opacity:0;transition:opacity var(--tr);}
+.soft-pill:hover::before{opacity:1;}
+.soft-pill:hover{border-color:rgba(46,204,113,.24);transform:translateY(-3px);}
+.sp-icon{font-size:1.35rem;margin-bottom:7px;}
+.sp-name{font-size:.88rem;font-weight:700;margin-bottom:3px;position:relative;}
+.sp-desc{font-family:'DM Mono',monospace;font-size:.58rem;color:var(--muted);line-height:1.7;position:relative;}
+
+/* CONTACT STRIP */
+.cstrip{padding:86px 5%;background:var(--surface);display:grid;grid-template-columns:1fr auto;align-items:center;gap:56px;border-top:1px solid var(--border);}
+.cbig{font-family:'Bebas Neue';font-size:clamp(2.3rem,5vw,4.6rem);letter-spacing:-1px;line-height:1.0;}
+.cbig em{font-family:'Outfit';font-style:italic;font-weight:300;color:var(--muted);}
+.ccta{display:flex;flex-direction:column;gap:10px;align-items:flex-end;}
+.cmeta{font-family:'DM Mono',monospace;font-size:.64rem;color:var(--muted);letter-spacing:1px;line-height:2.4;text-align:right;}
+.cmeta a:hover{color:var(--accent);}
+
+/* FOOTER */
+footer{padding:24px 5%;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
+.fb{font-family:'Bebas Neue';font-size:1.15rem;letter-spacing:3px;}
+.fc{font-family:'DM Mono',monospace;font-size:.56rem;color:var(--muted);letter-spacing:1px;}
+
+/* PAGE 2 – DESIGN */
+.design-hero{padding:86px 5% 52px;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end;border-bottom:1px solid var(--border);}
+.dht{font-family:'Bebas Neue';font-size:clamp(3.2rem,6.5vw,6rem);letter-spacing:-2px;line-height:.88;}
+.dht .da{color:var(--accent);}
+.dht .di{font-family:'Outfit';font-style:italic;font-weight:300;color:var(--muted);}
+.dhd{font-size:1rem;color:var(--muted);line-height:1.9;max-width:420px;align-self:end;padding-bottom:4px;}
+
+/* SERVICES */
+.svc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;}
+.svc-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:26px 24px;transition:all var(--tr);position:relative;overflow:hidden;}
+.svc-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:0;background:var(--accent);transition:height var(--tr);}
+.svc-card:hover::before{height:100%;}
+.svc-card:hover{border-color:rgba(184,255,0,.14);background:var(--card2);}
+.svc-num{font-family:'DM Mono',monospace;font-size:.58rem;color:var(--accent2);letter-spacing:3px;margin-bottom:11px;}
+.svc-title{font-size:1.02rem;font-weight:700;margin-bottom:9px;}
+.svc-list{font-family:'DM Mono',monospace;font-size:.65rem;color:var(--muted);line-height:2.1;}
+
+/* CAT */
+.cat{padding:66px 5%;}
+.cat-hd{display:flex;align-items:center;gap:16px;margin-bottom:38px;padding-bottom:16px;border-bottom:1px solid var(--border);}
+.cat-n{font-family:'DM Mono',monospace;font-size:.56rem;color:var(--muted);letter-spacing:3px;writing-mode:vertical-rl;transform:rotate(180deg);}
+.cat-t{font-family:'Bebas Neue';font-size:clamp(1.85rem,3.2vw,2.8rem);letter-spacing:-1px;}
+.cat-c{margin-left:auto;font-family:'DM Mono',monospace;font-size:.58rem;color:var(--accent);letter-spacing:2px;padding:5px 10px;border:1px solid rgba(184,255,0,.26);border-radius:var(--radius);}
+
+/* PROJECT CARDS */
+.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.pc{background:var(--card);border:1px solid var(--border);overflow:hidden;border-radius:var(--radius);transition:all var(--tr);}
+.pc:hover{border-color:rgba(184,255,0,.24);transform:translateY(-5px);box-shadow:0 12px 30px rgba(0,0,0,.35);}
+.picon{height:96px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--card2),var(--surface));border-bottom:1px solid var(--border);font-family:'Bebas Neue';font-size:1.4rem;color:var(--text);letter-spacing:1px;text-align:center;padding:0 12px;}
+.pb{padding:16px 16px 18px;}
+.pn{font-size:.88rem;font-weight:700;margin-bottom:4px;}
+.pm{font-family:'DM Mono',monospace;font-size:.58rem;color:var(--muted);}
+.ptag{display:inline-block;margin-top:7px;font-family:'DM Mono',monospace;font-size:.55rem;padding:3px 8px;border:1px solid rgba(46,204,113,.28);color:var(--accent2);border-radius:20px;}
+
+/* CLIENT TABLE */
+.client-table{width:100%;border-collapse:collapse;margin-top:4px;}
+.client-table thead tr{border-bottom:1px solid var(--border);}
+.client-table thead th{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:3px;text-transform:uppercase;color:var(--muted);padding:0 0 13px;text-align:left;font-weight:400;}
+.client-table thead th:nth-child(3){padding-left:0;}
+.client-table tbody tr{border-bottom:1px solid var(--border);transition:background var(--tr);}
+.client-table tbody tr:hover{background:var(--accentbg);}
+.client-table tbody td{padding:15px 0;vertical-align:top;}
+.client-table tbody td:nth-child(2){padding:15px 20px;}
+.ct-name{font-size:.86rem;font-weight:600;color:var(--text);}
+.ct-type{font-family:'DM Mono',monospace;font-size:.6rem;color:var(--accent2);letter-spacing:1px;}
+.ct-scope{font-family:'DM Mono',monospace;font-size:.62rem;color:var(--muted);line-height:1.6;}
+
+/* PAGE 3 – ENG */
+.eng-hero{padding:86px 5% 56px;border-bottom:1px solid var(--border);}
+.eht{font-family:'Bebas Neue';font-size:clamp(3.2rem,6.5vw,6rem);letter-spacing:-2px;line-height:.87;margin-bottom:24px;}
+.eht .ei{font-family:'Outfit';font-style:italic;font-weight:300;color:var(--muted);}
+.ehd{font-size:1rem;color:var(--muted);line-height:1.9;max-width:560px;}
+
+/* FEAT CARDS */
+.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.feat-card{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--accent2);padding:24px 24px;border-radius:0 var(--radius) var(--radius) 0;transition:all var(--tr);}
+.feat-card:hover{border-color:var(--accent2);transform:translateX(5px);background:var(--card2);}
+.fc-role{font-size:.9rem;font-weight:700;margin-bottom:4px;}
+.fc-label{font-family:'DM Mono',monospace;font-size:.58rem;color:var(--accent2);letter-spacing:2px;margin-bottom:9px;}
+.fc-desc{font-size:.82rem;color:var(--muted);line-height:1.84;}
+
+/* TIMELINE */
+.tl{position:relative;padding-left:16px;}
+.tl::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,var(--accent),transparent);}
+.tli{padding:0 0 50px 42px;position:relative;}
+.tli::before{content:'';position:absolute;left:-5px;top:5px;width:11px;height:11px;background:var(--accent);border-radius:50%;box-shadow:0 0 13px rgba(184,255,0,.34);}
+.tl-yr{font-family:'DM Mono',monospace;font-size:.61rem;color:var(--accent);letter-spacing:3px;text-transform:uppercase;margin-bottom:6px;}
+.tl-role{font-size:1.06rem;font-weight:700;margin-bottom:3px;}
+.tl-co{font-size:.84rem;color:var(--accent2);margin-bottom:11px;}
+.tl-desc{font-size:.84rem;color:var(--muted);line-height:1.86;max-width:540px;}
+
+/* EDU */
+.eg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:42px;}
+.ec{background:var(--card);border:1px solid var(--border);padding:24px 20px;border-radius:var(--radius);transition:all var(--tr);position:relative;overflow:hidden;}
+.ec::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));transform:scaleX(0);transform-origin:left;transition:transform var(--tr);}
+.ec:hover::before{transform:scaleX(1);}
+.ec:hover{background:var(--card2);}
+.ec-icon{font-size:1.5rem;margin-bottom:12px;}
+.ec-deg{font-size:.9rem;font-weight:700;margin-bottom:4px;}
+.ec-inst{font-size:.78rem;color:var(--accent2);margin-bottom:6px;}
+.ec-per{font-family:'DM Mono',monospace;font-size:.58rem;color:var(--muted);letter-spacing:2px;margin-bottom:12px;}
+.ec-items{font-size:.76rem;color:var(--muted);line-height:1.95;}
+
+/* PUBLICATIONS */
+.pub-list{margin-top:42px;}
+.pub-item{display:grid;grid-template-columns:38px 1fr;gap:18px;align-items:start;padding:20px 0;border-bottom:1px solid var(--border);}
+.pub-num{font-family:'DM Mono',monospace;font-size:.58rem;color:var(--accent2);letter-spacing:2px;padding-top:2px;}
+.pub-title{font-size:.88rem;font-weight:600;margin-bottom:4px;}
+.pub-venue{font-family:'DM Mono',monospace;font-size:.58rem;color:var(--muted);letter-spacing:1.5px;}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .62s ease,transform .62s ease;}
+.rv.vis{opacity:1;transform:none;}
+.rv1{transition-delay:.1s;}
+.rv2{transition-delay:.2s;}
+.rv3{transition-delay:.3s;}
+.rv4{transition-delay:.4s;}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  nav{padding:11px 5%;}
+  .nav-right .nav-btn[id]{display:none;}
+  .nav-status{display:none;}
+  .burger{display:flex;}
+  .hero{grid-template-columns:1fr;padding:56px 5% 36px;min-height:auto;}
+  .hero::after{display:none;}
+  .hcard{display:none;}
+  .stats{grid-template-columns:repeat(2,1fr);margin:0;}
+  .si:nth-child(2){border-right:none;}
+  .sg{grid-template-columns:1fr 1fr;}
+  .pg{grid-template-columns:1fr 1fr;}
+  .eg{grid-template-columns:1fr;}
+  .svc-grid{grid-template-columns:1fr;}
+  .feat-grid{grid-template-columns:1fr;}
+  .design-hero{grid-template-columns:1fr;gap:20px;padding:66px 5% 36px;}
+  .about-grid{grid-template-columns:1fr;}
+  .bars-grid{grid-template-columns:1fr;}
+  .cstrip{grid-template-columns:1fr;gap:26px;}
+  .ccta{align-items:flex-start;}
+  .cmeta{text-align:left;}
+  footer{flex-direction:column;gap:7px;text-align:center;}
+  .client-table tbody td:nth-child(3){display:none;}
+  .client-table thead th:nth-child(3){display:none;}
+}
+@media(max-width:580px){
+  .sg{grid-template-columns:1fr;}
+  .pg{grid-template-columns:1fr;}
+  .tg{grid-template-columns:repeat(3,1fr);}
+  .hcta{flex-direction:column;}
+  .btn-p,.btn-o{justify-content:center;text-align:center;}
+  .soft-grid{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+<div id="cx"></div>
+<div id="cr"></div>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span>DISEÑO GRÁFICO</span><span class="dot">·</span><span>BRANDING & IDENTIDAD</span><span class="dot">·</span><span>INGENIERÍA INDUSTRIAL</span><span class="dot">·</span><span>ILUSTRACIÓN DIGITAL</span><span class="dot">·</span><span>DTF & SERIGRAFÍA</span><span class="dot">·</span><span>IA AVANZADA</span><span class="dot">·</span><span>OPTIMIZACIÓN DE PROCESOS</span><span class="dot">·</span><span>GESTIÓN DE PROYECTOS</span><span class="dot">·</span><span>IDENTIDAD VISUAL</span><span class="dot">·</span>
+    <span>DISEÑO GRÁFICO</span><span class="dot">·</span><span>BRANDING & IDENTIDAD</span><span class="dot">·</span><span>INGENIERÍA INDUSTRIAL</span><span class="dot">·</span><span>ILUSTRACIÓN DIGITAL</span><span class="dot">·</span><span>DTF & SERIGRAFÍA</span><span class="dot">·</span><span>IA AVANZADA</span><span class="dot">·</span><span>OPTIMIZACIÓN DE PROCESOS</span><span class="dot">·</span><span>GESTIÓN DE PROYECTOS</span><span class="dot">·</span><span>IDENTIDAD VISUAL</span><span class="dot">·</span>
+  </div>
+</div>
+
+<!-- MOBILE MENU -->
+<div class="mmenu" id="mmenu">
+  <button class="nav-btn" onclick="goPage('p1');closeMM()">Perfil</button>
+  <button class="nav-btn" onclick="goPage('p2');closeMM()">Diseño Visual</button>
+  <button class="nav-btn" onclick="goPage('p3');closeMM()">Ingeniería</button>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="brand">Luis<em>.</em>Gómez</div>
+  <div class="nav-right">
+    <button class="nav-btn active" id="b1" onclick="goPage('p1')">Perfil</button>
+    <button class="nav-btn" id="b2" onclick="goPage('p2')">Diseño Visual</button>
+    <button class="nav-btn" id="b3" onclick="goPage('p3')">Ingeniería</button>
+    <div class="nav-status"><span class="sdot"></span>Bogotá · 2026</div>
+    <button class="burger" onclick="toggleMM()" aria-label="Menú"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════
+     PAGE 1 — PERFIL
+═══════════════════════════════════════ -->
+<div id="p1" class="page active">
+  <section class="hero" style="position:relative;">
+    <div>
+      <p class="eyebrow rv">// Ingeniería · Diseño · Tecnología</p>
+      <h1 class="htitle rv rv1">PRECISIÓN<br><span class="ii">que se ve</span><br><span class="ia">CREATIVIDAD</span></h1>
+      <p class="hbody rv rv2">Ingeniero Industrial con más de 5 años de experiencia fusionando rigor técnico con diseño gráfico de alto impacto. Branding, personalización textil, gestión de proyectos e IA avanzada.</p>
+      <div class="hcta rv rv3">
+        <a href="https://wa.me/573246810294" target="_blank" class="btn-p">💬 WhatsApp</a>
+        <a href="https://co.linkedin.com/in/luis-alberto-gomez-campos-7614711b5" target="_blank" class="btn-o">LinkedIn →</a>
+      </div>
+    </div>
+    <div class="rv rv2">
+      <div class="hcard">
+        <div class="cl">Nombre</div>
+        <div class="cv">Luis Alberto Gómez Campos</div>
+        <div class="cl">Título</div>
+        <div class="cv ac">Ingeniero Industrial</div>
+        <div class="cl">Especialización</div>
+        <div class="cv ac2">Diseño Visual & Branding</div>
+        <div class="cdiv"></div>
+        <div class="cl">Empresa propia</div>
+        <div class="cv ac">Art Hoddies</div>
+        <div class="cl">Ubicación</div>
+        <div class="cv">Bogotá, Colombia</div>
+        <div class="cdiv"></div>
+        <div class="cl">Disponibilidad</div>
+        <div class="ctags">
+          <span class="ctag">Freelance</span>
+          <span class="ctag">Proyectos</span>
+          <span class="ctag">Consultoría</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="si rv"><div class="snum">5+</div><div class="sdesc">Años de<br>Experiencia</div></div>
+    <div class="si rv rv1"><div class="snum">30+</div><div class="sdesc">Proyectos<br>Completados</div></div>
+    <div class="si rv rv2"><div class="snum">8+</div><div class="sdesc">Certificaciones<br>Profesionales</div></div>
+    <div class="si rv rv3"><div class="snum">3</div><div class="sdesc">Publicaciones<br>Académicas</div></div>
+  </div>
+
+  <!-- SOBRE MÍ -->
+  <section class="sec">
+    <div class="sec-hd rv"><p class="kicker">Quién soy</p><h2 class="stl">Ingeniería <em>con</em><br>identidad visual</h2></div>
+    <div class="about-grid">
+      <div class="about-text rv">
+        <p>Soy <strong>Luis Alberto Gómez Campos</strong>, Ingeniero Industrial de la Universidad Católica de Colombia. Mi carrera se construye sobre la intersección entre ingeniería y diseño: optimizo procesos mientras creo experiencias visuales memorables.</p>
+        <p>Fundador de <strong style="color:var(--accent)">Art Hoddies</strong>, donde diseño y produzco prendas personalizadas con técnicas DTF y serigrafía para universidades, empresas, colegios e iglesias.</p>
+        <p>Actualmente trabajo como freelancer en diseño gráfico: posts, flyers, catálogos, formatos corporativos y piezas de identidad visual para clientes nacionales.</p>
+      </div>
+      <div class="rv rv2">
+        <div class="about-text">
+          <p>Trabajo con IA avanzada — ChatGPT, Claude, Gemini, Grok, Veo3 — y herramientas profesionales como Canva Pro, Adobe Suite y CorelDraw. Combino el pensamiento sistemático de la ingeniería con la sensibilidad estética del diseño.</p>
+        </div>
+        <div class="accent-box rv rv3">
+          <div class="ab-label">Diferencial único</div>
+          <p>La combinación de <strong>ingeniería industrial + diseño gráfico + inteligencia artificial</strong> me permite construir sistemas visuales coherentes, escalables y alineados con los objetivos reales de cada organización.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HABILIDADES -->
+  <section class="sec bgs">
+    <div class="sec-hd rv"><p class="kicker">Competencias</p><h2 class="stl">Habilidades <em>integradas</em></h2></div>
+    <div class="sg">
+      <div class="sb rv"><span class="si-icon">🎨</span><div class="sn2">Diseño Visual</div><div class="sl">Branding & Identidad<br>Ilustración digital<br>Diseño textil DTF/Serigrafía<br>Logos, escudos y rediseños<br>Edición fotográfica<br>Posts, flyers, catálogos</div></div>
+      <div class="sb rv rv1"><span class="si-icon">⚙️</span><div class="sn2">Ingeniería Industrial</div><div class="sl">Gestión de proyectos<br>Optimización de procesos<br>Cadena de suministro<br>Digitalización industrial<br>Control y evaluación<br>Documentación técnica</div></div>
+      <div class="sb rv rv2"><span class="si-icon">🤖</span><div class="sn2">Tecnología & IA</div><div class="sl">Prompt Engineering<br>Python · Azure · Power BI<br>Excel Avanzado<br>Kotlin · C++<br>Automatización<br>Veo3 · Midjourney</div></div>
+    </div>
+  </section>
+
+  <!-- SKILL BARS -->
+  <div class="bars-wrap">
+    <div class="sec-hd rv"><p class="kicker">Nivel de dominio</p><h2 class="stl">Stack <em>creativo & técnico</em></h2></div>
+    <div class="bars-grid">
+      <div class="rv">
+        <div class="bg-title">Diseño & Visual</div>
+        <div class="bar-item"><div class="bar-label">Canva Pro <span class="bar-pct">97%</span></div><div class="bar-track"><div class="bar-fill" data-w="97"></div></div></div>
+        <div class="bar-item"><div class="bar-label">CorelDraw <span class="bar-pct">95%</span></div><div class="bar-track"><div class="bar-fill" data-w="95"></div></div></div>
+        <div class="bar-item"><div class="bar-label">Vectorizado & Rediseño <span class="bar-pct">93%</span></div><div class="bar-track"><div class="bar-fill" data-w="93"></div></div></div>
+        <div class="bar-item"><div class="bar-label">Identidad Visual <span class="bar-pct">92%</span></div><div class="bar-track"><div class="bar-fill" data-w="92"></div></div></div>
+        <div class="bar-item"><div class="bar-label">Midjourney <span class="bar-pct">90%</span></div><div class="bar-track"><div class="bar-fill" data-w="90"></div></div></div>
+        <div class="bar-item"><div class="bar-label">Adobe Illustrator <span class="bar-pct">88%</span></div><div class="bar-track"><div class="bar-fill" data-w="88"></div></div></div>
+        <div class="bar-item"><div class="bar-label">Adobe Photoshop <span class="bar-pct">85%</span></div><div class="bar-track"><div class="bar-fill" data-w="85"></div></div></div>
+        <div class="bar-item"><div class="bar-label">Adobe Lightroom <span class="bar-pct">78%</span></div><div class="bar-track"><div class="bar-fill" data-w="78"></div></div></div>
+      </div>
+      <div class="rv rv1">
+        <div class="bg-title">IA & Tecnología</div>
+        <div class="bar-item"><div class="bar-label">ChatGPT <span class="bar-pct">97%</span></div><div class="bar-track"><div class="bar-fill" data-w="97"></div></div></div>
+        <div class="bar-item"><div class="bar-label">Claude <span class="bar-pct">94%</span></div><div class="bar-track"><div class="bar-fill" data-w="94"></div></div></div>
+        <div class="bar-item"><div class="bar-label">Excel Avanzado <span class="bar-pct">91%</span></div><div class="bar-track"><div class="bar-fill" data-w="91"></div></div></div>
+        <div class="bar-item"><div class="bar-label">Gemini <span class="bar-pct">90%</span></div><div class="bar-track"><div class="bar-fill" data-w="90"></div></div></div>
+        <div class="bar-item"><div class="bar-label">Grok <span class="bar-pct">88%</span></div><div class="bar-track"><div class="bar-fill" data-w="88"></div></div></div>
+        <div class="bar-item"><div class="bar-label">Power BI <span class="bar-pct">76%</span></div><div class="bar-track"><div class="bar-fill" data-w="76"></div></div></div>
+        <div class="bar-item"><div class="bar-label">Python <span class="bar-pct">73%</span></div><div class="bar-track"><div class="bar-fill" data-w="73"></div></div></div>
+        <div class="bar-item"><div class="bar-label">Veo3 <span class="bar-pct">70%</span></div><div class="bar-track"><div class="bar-fill" data-w="70"></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERRAMIENTAS -->
+  <section class="sec">
+    <div class="sec-hd rv"><p class="kicker">Stack de trabajo</p><h2 class="stl">Herramientas <em>& Software</em></h2></div>
+    <div class="tg">
+      <div class="tp rv"><span class="ti">🖌️</span>Canva Pro</div>
+      <div class="tp rv rv1"><span class="ti">📐</span>Adobe Suite</div>
+      <div class="tp rv rv2"><span class="ti">🎨</span>CorelDraw</div>
+      <div class="tp rv rv3"><span class="ti">📊</span>Power BI</div>
+      <div class="tp rv"><span class="ti">📈</span>Excel Avanzado</div>
+      <div class="tp rv rv1"><span class="ti">🐍</span>Python</div>
+      <div class="tp rv rv2"><span class="ti">☁️</span>Azure</div>
+      <div class="tp rv rv3"><span class="ti">🤖</span>ChatGPT</div>
+      <div class="tp rv"><span class="ti">✨</span>Claude AI</div>
+      <div class="tp rv rv1"><span class="ti">💡</span>Gemini</div>
+      <div class="tp rv rv2"><span class="ti">⚡</span>Grok</div>
+      <div class="tp rv rv3"><span class="ti">🎬</span>Veo3</div>
+    </div>
+  </section>
+
+  <!-- SOFT SKILLS -->
+  <section class="sec bgs">
+    <div class="sec-hd rv"><p class="kicker">Perfil humano</p><h2 class="stl">Habilidades <em>blandas</em></h2></div>
+    <div class="soft-grid">
+      <div class="soft-pill rv"><div class="sp-icon">🧠</div><div class="sp-name">Pensamiento Analítico</div><div class="sp-desc">Descompone problemas complejos en soluciones estructuradas</div></div>
+      <div class="soft-pill rv rv1"><div class="sp-icon">🔄</div><div class="sp-name">Adaptabilidad</div><div class="sp-desc">Dinámico y recursivo ante entornos y clientes cambiantes</div></div>
+      <div class="soft-pill rv rv2"><div class="sp-icon">🤝</div><div class="sp-name">Trabajo en Equipo</div><div class="sp-desc">Liderazgo comprobado en equipos de hasta 20 personas</div></div>
+      <div class="soft-pill rv rv3"><div class="sp-icon">📚</div><div class="sp-name">Aprendizaje Continuo</div><div class="sp-desc">Formación constante en tecnologías y metodologías nuevas</div></div>
+      <div class="soft-pill rv"><div class="sp-icon">💬</div><div class="sp-name">Comunicación Visual</div><div class="sp-desc">El diseño como comunicación estratégica, no solo estética</div></div>
+      <div class="soft-pill rv rv1"><div class="sp-icon">🎯</div><div class="sp-name">Orientación a Resultados</div><div class="sp-desc">Enfocado en entregar valor tangible y medible</div></div>
+      <div class="soft-pill rv rv2"><div class="sp-icon">🚀</div><div class="sp-name">Emprendimiento</div><div class="sp-desc">Fundador y gestor de Art Hoddies desde cero</div></div>
+      <div class="soft-pill rv rv3"><div class="sp-icon">🌐</div><div class="sp-name">Visión Interdisciplinar</div><div class="sp-desc">Conecta ingeniería, diseño e IA de forma sinérgica</div></div>
+    </div>
+  </section>
+
+  <div class="cstrip">
+    <div>
+      <p class="kicker" style="margin-bottom:13px;">¿Trabajamos juntos?</p>
+      <div class="cbig">Construyamos algo<br><em>extraordinario</em></div>
+    </div>
+    <div class="ccta">
+      <a href="https://wa.me/573246810294" target="_blank" class="btn-p">💬 WhatsApp</a>
+      <a href="https://co.linkedin.com/in/luis-alberto-gomez-campos-7614711b5" target="_blank" class="btn-o">LinkedIn →</a>
+      <div class="cmeta">+57 324 681 0294<br>luis21gomez12@gmail.com<br>Bogotá, Colombia</div>
+    </div>
+  </div>
+  <footer><div class="fb">Luis<span style="color:var(--accent)">.</span>Gómez</div><div class="fc">© 2026 Luis Alberto Gómez Campos · Todos los derechos reservados</div></footer>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PAGE 2 — DISEÑO VISUAL
+═══════════════════════════════════════ -->
+<div id="p2" class="page">
+  <div class="design-hero">
+    <div>
+      <p class="eyebrow rv">// Portafolio de Diseño</p>
+      <h1 class="dht rv rv1">DISEÑO<br><span class="da">QUE</span><br><span class="di">IMPACTA</span></h1>
+    </div>
+    <p class="dhd rv rv2">Creo identidad visual, ilustraciones de alto impacto y productos personalizados. Arte digital contemporáneo con ejecución técnica impecable y sensibilidad estética propia.</p>
+  </div>
+
+  <!-- QUÉ HAGO -->
+  <section class="sec">
+    <div class="sec-hd rv"><p class="kicker">Qué hago</p><h2 class="stl">Servicios <em>de diseño</em></h2></div>
+    <div class="svc-grid">
+      <div class="svc-card rv">
+        <div class="svc-num">01 — BRANDING & IDENTIDAD</div>
+        <div class="svc-title">Identidad Visual Completa</div>
+        <div class="svc-list">Logotipos y escudos · Rediseños y vectorizado<br>Paletas de color y tipografía · Manual de marca<br>Aplicaciones en piezas físicas y digitales</div>
+      </div>
+      <div class="svc-card rv rv1">
+        <div class="svc-num">02 — PIEZAS DIGITALES</div>
+        <div class="svc-title">Contenido para Redes & Digital</div>
+        <div class="svc-list">Posts y stories para redes sociales<br>Flyers y publicidades digitales<br>Banners y presentaciones</div>
+      </div>
+      <div class="svc-card rv rv2">
+        <div class="svc-num">03 — DOCUMENTACIÓN CORPORATIVA</div>
+        <div class="svc-title">Piezas Gráficas de Alto Impacto</div>
+        <div class="svc-list">Catálogos de productos y servicios<br>Formatos internos y documentación técnica<br>Presentaciones corporativas</div>
+      </div>
+      <div class="svc-card rv rv3">
+        <div class="svc-num">04 — DISEÑO TEXTIL</div>
+        <div class="svc-title">Personalización de Prendas</div>
+        <div class="svc-list">Impresión DTF directa sobre tela<br>Serigrafía para tiradas cortas y largas<br>Diseño de estampados y aplicaciones</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLIENTES ACTIVOS -->
+  <section class="sec bgs">
+    <div class="sec-hd rv"><p class="kicker">Con quién trabajo hoy</p><h2 class="stl">Clientes <em>activos</em></h2></div>
+    <table class="client-table rv">
+      <thead>
+        <tr>
+          <th>Marca / Cliente</th>
+          <th>Sector</th>
+          <th>Tipo de trabajo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="ct-name">Wonder Tour</td><td class="ct-type">Turismo</td><td class="ct-scope">Posts, flyers y piezas gráficas digitales</td></tr>
+        <tr><td class="ct-name">Balones Golalty SAS</td><td class="ct-type">Deportivo</td><td class="ct-scope">Catálogos, formatos y documentación visual</td></tr>
+        <tr><td class="ct-name">AGOC Construcciones</td><td class="ct-type">Construcción</td><td class="ct-scope">Documentación, formatos corporativos y piezas gráficas</td></tr>
+        <tr><td class="ct-name">Art Hoddies</td><td class="ct-type">Textil / Marca propia</td><td class="ct-scope">Diseño de prendas, branding y producción DTF</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- LOGOS Y REDISEÑOS -->
+  <div class="cat">
+    <div class="cat-hd rv"><div class="cat-n">01</div><h2 class="cat-t">Logos, Escudos & Rediseños</h2><div class="cat-c">9 proyectos</div></div>
+    <div class="pg">
+      <div class="pc rv"><div class="picon">S·12</div><div class="pb"><div class="pn">Salomón No. 12</div><div class="pm">Color & escala de grises</div><span class="ptag">Identidad corporativa</span></div></div>
+      <div class="pc rv rv1"><div class="picon">PONNY<br>COLOMBIA</div><div class="pb"><div class="pn">Ponny Colombia</div><div class="pm">Rediseño imagen deportiva</div><span class="ptag">Branding deportivo</span></div></div>
+      <div class="pc rv rv2"><div class="picon">EXPRESO<br>BTA FC</div><div class="pb"><div class="pn">Expreso Bogotá F.C.</div><div class="pm">Escudo y marca deportiva</div><span class="ptag">Identidad deportiva</span></div></div>
+      <div class="pc rv"><div class="picon">SANTA<br>SOFÍA</div><div class="pb"><div class="pn">Santa Sofía</div><div class="pm">Logotipo institucional</div><span class="ptag">Marca religiosa</span></div></div>
+      <div class="pc rv rv1"><div class="picon">J&M</div><div class="pb"><div class="pn">Estanco J&M</div><div class="pm">Identidad de negocio local</div><span class="ptag">Logo comercial</span></div></div>
+      <div class="pc rv rv2"><div class="picon">JULIANAS<br>Y TAJADAS</div><div class="pb"><div class="pn">Julianas y Tajadas</div><div class="pm">Estilo kawaii · Gastronomía</div><span class="ptag">Branding gastronómico</span></div></div>
+      <div class="pc rv"><div class="picon">MORE<br>SPORT</div><div class="pb"><div class="pn">More Sport</div><div class="pm">Creación de imagen de marca</div><span class="ptag">Identidad deportiva</span></div></div>
+      <div class="pc rv rv1"><div class="picon">JANITA<br>BIKE</div><div class="pb"><div class="pn">Janita Bike</div><div class="pm">Imagen corporativa · Ciclismo</div><span class="ptag">Branding</span></div></div>
+      <div class="pc rv rv2"><div class="picon">UNAPU<br>SPORTS</div><div class="pb"><div class="pn">Unapu Sports</div><div class="pm">Imagen visual deportiva</div><span class="ptag">Identidad deportiva</span></div></div>
+    </div>
+  </div>
+
+  <!-- ILUSTRACIONES -->
+  <div class="cat bgs">
+    <div class="cat-hd rv"><div class="cat-n">02</div><h2 class="cat-t">Ilustraciones Digitales</h2><div class="cat-c">3 obras</div></div>
+    <div class="pg">
+      <div class="pc rv"><div class="picon">CAMPESINO<br>CON GIRASOLES</div><div class="pb"><div class="pn">Campesino con girasoles</div><div class="pm">Ilustración digital · Estilo realista</div><span class="ptag">Arte digital</span></div></div>
+      <div class="pc rv rv1"><div class="picon">PROFETA<br>ORNAMENTAL</div><div class="pb"><div class="pn">Profeta ornamental</div><div class="pm">Figura con decorado ornamental</div><span class="ptag">Ilustración</span></div></div>
+      <div class="pc rv rv2"><div class="picon">MONA LISA<br>REINTERP.</div><div class="pb"><div class="pn">Mona Lisa reinterpretada</div><div class="pm">Reinterpretación artística contemporánea</div><span class="ptag">Arte conceptual</span></div></div>
+    </div>
+  </div>
+
+  <!-- DISEÑO TEXTIL -->
+  <div class="cat">
+    <div class="cat-hd rv"><div class="cat-n">03</div><h2 class="cat-t">Diseño Textil & Personalización</h2><div class="cat-c">Art Hoddies</div></div>
+    <div class="pg">
+      <div class="pc rv"><div class="picon">TIGRE<br>ROJO</div><div class="pb"><div class="pn">Hoodie Tigre Rojo</div><div class="pm">Técnica DTF · Impresión directa</div><span class="ptag">Personalización textil</span></div></div>
+      <div class="pc rv rv1"><div class="picon">U. CATÓLICA<br>COLLECTION</div><div class="pb"><div class="pn">Sudaderas U. Católica</div><div class="pm">Edición universitaria · Serigrafía</div><span class="ptag">Merchandising</span></div></div>
+      <div class="pc rv rv2"><div class="picon">DISEÑO<br>RELIGIOSO</div><div class="pb"><div class="pn">Camiseta Religiosa</div><div class="pm">Diseño devocional · Impresión DTF</div><span class="ptag">Diseño religioso</span></div></div>
+      <div class="pc rv"><div class="picon">VITRUVIO<br>EDITION</div><div class="pb"><div class="pn">Sudadera Vitruvio</div><div class="pm">Arte clásico aplicado a moda</div><span class="ptag">Arte & moda</span></div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px;" class="rv">
+      <div style="background:var(--card);border:1px solid var(--border);padding:16px 18px;border-radius:var(--radius);"><div style="font-family:'DM Mono',monospace;font-size:.56rem;color:var(--accent2);letter-spacing:2px;margin-bottom:5px;">UNIVERSITARIO</div><div style="font-size:.82rem;font-weight:600;">U. Católica · SENA · Rosario</div></div>
+      <div style="background:var(--card);border:1px solid var(--border);padding:16px 18px;border-radius:var(--radius);"><div style="font-family:'DM Mono',monospace;font-size:.56rem;color:var(--accent2);letter-spacing:2px;margin-bottom:5px;">CONSTRUCCIÓN</div><div style="font-size:.82rem;font-weight:600;">Múltiples empresas del sector</div></div>
+      <div style="background:var(--card);border:1px solid var(--border);padding:16px 18px;border-radius:var(--radius);"><div style="font-family:'DM Mono',monospace;font-size:.56rem;color:var(--accent2);letter-spacing:2px;margin-bottom:5px;">EDUCATIVO</div><div style="font-size:.82rem;font-weight:600;">Innova School</div></div>
+      <div style="background:var(--card);border:1px solid var(--border);padding:16px 18px;border-radius:var(--radius);"><div style="font-family:'DM Mono',monospace;font-size:.56rem;color:var(--accent2);letter-spacing:2px;margin-bottom:5px;">RELIGIOSO</div><div style="font-size:.82rem;font-weight:600;">Iglesias & organizaciones</div></div>
+    </div>
+  </div>
+
+  <!-- HISTORIAL DE MARCAS -->
+  <section class="sec bgs">
+    <div class="sec-hd rv"><p class="kicker">Historial de colaboraciones</p><h2 class="stl">Marcas <em>con las que</em><br>he trabajado</h2></div>
+    <table class="client-table rv">
+      <thead>
+        <tr><th>Marca</th><th>Sector</th><th>Trabajo realizado</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="ct-name">Ponny Colombia</td><td class="ct-type">Deportivo</td><td class="ct-scope">Rediseño de imagen y escudo deportivo</td></tr>
+        <tr><td class="ct-name">Balones Milago</td><td class="ct-type">Manufactura deportiva</td><td class="ct-scope">Diseño gráfico aplicado a línea de productos deportivos</td></tr>
+        <tr><td class="ct-name">More Sport</td><td class="ct-type">Deportivo</td><td class="ct-scope">Creación de imagen de marca completa</td></tr>
+        <tr><td class="ct-name">Janita Bike</td><td class="ct-type">Ciclismo</td><td class="ct-scope">Imagen corporativa</td></tr>
+        <tr><td class="ct-name">Unapu Sports</td><td class="ct-type">Deportivo</td><td class="ct-scope">Identidad visual deportiva</td></tr>
+        <tr><td class="ct-name">Ke Pike</td><td class="ct-type">Entretenimiento</td><td class="ct-scope">Diseño de marca</td></tr>
+        <tr><td class="ct-name">Salomón No. 12</td><td class="ct-type">Comercial</td><td class="ct-scope">Identidad corporativa — versión color y gris</td></tr>
+        <tr><td class="ct-name">Julianas y Tajadas</td><td class="ct-type">Gastronomía</td><td class="ct-scope">Logotipo kawaii y branding</td></tr>
+        <tr><td class="ct-name">Expreso Bogotá F.C.</td><td class="ct-type">Club deportivo</td><td class="ct-scope">Diseño de escudo y marca deportiva</td></tr>
+        <tr><td class="ct-name">Santa Sofía</td><td class="ct-type">Institucional</td><td class="ct-scope">Logotipo institucional</td></tr>
+        <tr><td class="ct-name">Estanco J&M</td><td class="ct-type">Comercial</td><td class="ct-scope">Identidad visual de negocio local</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="cstrip">
+    <div>
+      <p class="kicker" style="margin-bottom:13px;">Tu marca merece destacar</p>
+      <div class="cbig">¿Listo para crear<br><em>identidad visual?</em></div>
+    </div>
+    <div class="ccta">
+      <a href="https://wa.me/573246810294" target="_blank" class="btn-p">💬 WhatsApp</a>
+      <a href="https://co.linkedin.com/in/luis-alberto-gomez-campos-7614711b5" target="_blank" class="btn-o">LinkedIn →</a>
+      <div class="cmeta">+57 324 681 0294<br>luis21gomez12@gmail.com</div>
+    </div>
+  </div>
+  <footer><div class="fb">Luis<span style="color:var(--accent)">.</span>Gómez</div><div class="fc">Todos los diseños son de mi autoría · 2026</div></footer>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PAGE 3 — INGENIERÍA INDUSTRIAL
+═══════════════════════════════════════ -->
+<div id="p3" class="page">
+  <div class="eng-hero">
+    <div style="max-width:820px;">
+      <p class="eyebrow rv">// Ingeniería Industrial</p>
+      <h1 class="eht rv rv1">SISTEMAS <span class="ei">eficientes,</span><br>RESULTADOS<br><span style="color:var(--accent)">MEDIBLES</span></h1>
+      <p class="ehd rv rv2">Más de 5 años aplicando metodologías de gestión, optimización y digitalización en entornos reales. Liderazgo de equipos, investigación aplicada y consultoría de procesos — siempre aportando también en diseño funcional y visual.</p>
+    </div>
+  </div>
+
+  <!-- VALOR DIFERENCIAL -->
+  <section class="sec bgs">
+    <div class="sec-hd rv"><p class="kicker">Valor agregado</p><h2 class="stl">Un ingeniero <em>que también</em><br>diseña</h2></div>
+    <div class="feat-grid">
+      <div class="feat-card rv"><div class="fc-label">OPTIMIZACIÓN · ANÁLISIS</div><div class="fc-role">Evaluación y Optimización de Procesos</div><div class="fc-desc">Identifico cuellos de botella, rediseño flujos de trabajo y mejoro la eficiencia operativa con datos concretos y metodologías estructuradas.</div></div>
+      <div class="feat-card rv rv1"><div class="fc-label">DISEÑO FUNCIONAL · DOCUMENTACIÓN</div><div class="fc-role">Formatos y Documentación Visual</div><div class="fc-desc">Creo formatos, fichas técnicas y documentación que son funcionales y visualmente agradables — porque una buena presentación también es ingeniería.</div></div>
+      <div class="feat-card rv rv2"><div class="fc-label">TECNOLOGÍA · GESTIÓN</div><div class="fc-role">Digitalización Industrial</div><div class="fc-desc">Implemento herramientas digitales para control de calidad, gestión de proyectos y planimetría en entornos de arquitectura e ingeniería.</div></div>
+      <div class="feat-card rv rv3"><div class="fc-label">LIDERAZGO · OPERACIONES</div><div class="fc-role">Gestión de Equipos</div><div class="fc-desc">Dirección comprobada de equipos de hasta 20 personas coordinando diseño, producción y control de calidad de forma simultánea.</div></div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCIA -->
+  <section class="sec">
+    <div class="sec-hd rv"><p class="kicker">Trayectoria profesional</p><h2 class="stl">Experiencia <em>real</em></h2></div>
+    <div class="tl">
+      <div class="tli rv">
+        <div class="tl-yr">2025 · Presente</div>
+        <div class="tl-role">Joven Investigador</div>
+        <div class="tl-co">Universidad Católica de Colombia</div>
+        <div class="tl-desc">Proyecto interdisciplinario de plataforma pedagógica con realidad extendida (XR). Investigación aplicada, revisión de literatura científica internacional y documentación de resultados. Apoyo en estructuración visual y presentación del proyecto.</div>
+      </div>
+      <div class="tli rv">
+        <div class="tl-yr">2024</div>
+        <div class="tl-role">Ingeniero de Proyectos</div>
+        <div class="tl-co">IA+ Ingeniería y Arquitectura</div>
+        <div class="tl-desc">Gestión integral de digitalización de inmuebles, planimetría técnica, supervisión de obra y control de calidad. Diseño de formatos de documentación técnica funcionales y visualmente coherentes. Evaluación y optimización de procesos internos del área.</div>
+      </div>
+      <div class="tli rv">
+        <div class="tl-yr">2023</div>
+        <div class="tl-role">Asesor Comercial</div>
+        <div class="tl-co">MPO Mapriquim</div>
+        <div class="tl-desc">Comercialización de materias primas plásticas y gestión de cartera de clientes industriales. Apoyo en optimización de procesos de cotización, seguimiento de pedidos y presentaciones comerciales.</div>
+      </div>
+      <div class="tli rv">
+        <div class="tl-yr">2017 – 2020</div>
+        <div class="tl-role">Jefe de Planta</div>
+        <div class="tl-co">Balones Milago</div>
+        <div class="tl-desc">Liderazgo de equipos de 15 a 20 personas. Diseño gráfico aplicado a línea deportiva — rediseño de escudos e imágenes —. Control de producción, operación de maquinaria especializada y evaluación continua de calidad. Optimización de tiempos y flujos de producción.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCACIÓN -->
+  <section class="sec bgs">
+    <div class="sec-hd rv"><p class="kicker">Formación académica</p><h2 class="stl">Educación <em>& certificaciones</em></h2></div>
+    <div class="eg">
+      <div class="ec rv"><div class="ec-icon">🎓</div><div class="ec-deg">Ingeniero Industrial</div><div class="ec-inst">Universidad Católica de Colombia</div><div class="ec-per">2018 – 2024</div><div class="ec-items">Diplomado en Diseño de Sistemas<br>Productivos y Logísticos · 2021</div></div>
+      <div class="ec rv rv1"><div class="ec-icon">🏅</div><div class="ec-deg">Certificaciones IBM</div><div class="ec-inst">IBM Skills · 2025</div><div class="ec-per">Certificaciones internacionales</div><div class="ec-items">Project Management Fundamentals<br>Agile Explorer<br>Emerging Tech Specialist</div></div>
+      <div class="ec rv rv2"><div class="ec-icon">💻</div><div class="ec-deg">Certificaciones Mintic</div><div class="ec-inst">Ministerio TIC Colombia</div><div class="ec-per">Formación digital</div><div class="ec-items">Emprendimiento Digital<br>Excel Avanzado<br>Introducción a Power BI<br>Python</div></div>
+    </div>
+  </section>
+
+  <!-- PUBLICACIONES -->
+  <section class="sec">
+    <div class="sec-hd rv"><p class="kicker">Producción académica</p><h2 class="stl">Publicaciones <em>& investigación</em></h2></div>
+    <div class="pub-list">
+      <div class="pub-item rv"><div class="pub-num">01</div><div><div class="pub-title">Cadenas de Suministro para Emprendedores en Latinoamérica</div><div class="pub-venue">UNAM · Publicación académica</div></div></div>
+      <div class="pub-item rv"><div class="pub-num">02</div><div><div class="pub-title">Redes de Colaboración Empresarial para PYMES</div><div class="pub-venue">Universidad Católica de Colombia · Artículo de investigación</div></div></div>
+      <div class="pub-item rv"><div class="pub-num">03</div><div><div class="pub-title">Literature Review on Extended Reality in Civil Engineering Education</div><div class="pub-venue">Revisión sistemática de literatura · Investigación interdisciplinaria</div></div></div>
+    </div>
+  </section>
+
+  <!-- COMPETENCIAS TÉCNICAS -->
+  <section class="sec bgs">
+    <div class="sec-hd rv"><p class="kicker">Metodologías & herramientas</p><h2 class="stl">Competencias <em>técnicas</em></h2></div>
+    <div class="sg">
+      <div class="sb rv"><span class="si-icon">📋</span><div class="sn2">Gestión de Proyectos</div><div class="sl">Metodología Agile<br>PMI Fundamentals<br>Planificación y control<br>Supervisión técnica<br>Gestión de equipos</div></div>
+      <div class="sb rv rv1"><span class="si-icon">📊</span><div class="sn2">Análisis & Datos</div><div class="sl">Power BI<br>Excel Avanzado<br>Python para datos<br>Microsoft Azure<br>Indicadores KPI</div></div>
+      <div class="sb rv rv2"><span class="si-icon">🔄</span><div class="sn2">Optimización</div><div class="sl">Cadena de suministro<br>Logística y distribución<br>Digitalización de procesos<br>Control de calidad<br>Evaluación de procesos</div></div>
+    </div>
+  </section>
+
+  <div class="cstrip">
+    <div>
+      <p class="kicker" style="margin-bottom:13px;">¿Necesitas un ingeniero que diseña?</p>
+      <div class="cbig">Hablemos de<br><em>tu proyecto</em></div>
+    </div>
+    <div class="ccta">
+      <a href="https://wa.me/573246810294" target="_blank" class="btn-p">💬 WhatsApp</a>
+      <a href="https://co.linkedin.com/in/luis-alberto-gomez-campos-7614711b5" target="_blank" class="btn-o">LinkedIn →</a>
+      <div class="cmeta">+57 324 681 0294<br>luis21gomez12@gmail.com<br>Bogotá, Colombia</div>
+    </div>
+  </div>
+  <footer><div class="fb">Luis<span style="color:var(--accent)">.</span>Gómez</div><div class="fc">© 2026 Luis Alberto Gómez Campos · Ingeniero Industrial & Diseñador Visual</div></footer>
+</div>
+
+<script>
+/* CURSOR */
+const cx=document.getElementById('cx'),cr=document.getElementById('cr');
+let mx=-100,my=-100,rx=-100,ry=-100;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+(function loop(){rx+=(mx-rx)*.13;ry+=(my-ry)*.13;cx.style.left=mx+'px';cx.style.top=my+'px';cr.style.left=rx+'px';cr.style.top=ry+'px';requestAnimationFrame(loop);})();
+document.querySelectorAll('a,button,.pc,.sb,.ec,.tp,.soft-pill,.feat-card,.tli,.si,.svc-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('hov'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('hov'));
+});
+
+/* PAGE SWITCH */
+function goPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  ['b1','b2','b3'].forEach(b=>document.getElementById(b).classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.getElementById({p1:'b1',p2:'b2',p3:'b3'}[id]).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  setTimeout(revealEl,80);
+  setTimeout(animateBars,360);
+}
+
+/* MOBILE MENU */
+function toggleMM(){document.getElementById('mmenu').classList.toggle('open');}
+function closeMM(){document.getElementById('mmenu').classList.remove('open');}
+
+/* REVEAL */
+function revealEl(){
+  const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target);}});},{threshold:.08,rootMargin:'0px 0px -20px 0px'});
+  document.querySelectorAll('.page.active .rv').forEach(el=>{el.classList.remove('vis');obs.observe(el);});
+}
+
+/* BARS */
+function animateBars(){
+  const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.bar-fill').forEach(f=>{f.style.width=f.dataset.w+'%';});obs.unobserve(e.target);}});},{threshold:.12});
+  document.querySelectorAll('.page.active .bars-wrap').forEach(s=>obs.observe(s));
+}
+
+/* INIT */
+revealEl();animateBars();
+document.getElementById('b1').classList.add('active');
+</script>
+</body>
+</html>
